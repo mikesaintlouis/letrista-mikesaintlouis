@@ -1,0 +1,546 @@
+/* ==========================================================================
+   31 · LETRISTA — Estética «Oliva»
+   Oliva oscuro pleno (#263122) + crudo (#f2efe4) + negro (#10130e)
+   Tipografía: Instrument Serif (display/versos) + Onest (cuerpo/UI)
+   ========================================================================== */
+
+:root {
+  --olive: #263122;
+  --olive-deep: #1b2418;
+  --olive-mid: #34422f;
+  --raw: #f2efe4;
+  --raw-alt: #e7e2d2;
+  --black: #10130e;
+  --ink: #161914;
+  --ink-soft: #434a3f;
+  --line-dark: rgba(16, 19, 14, 0.16);
+  --line-light: rgba(242, 239, 228, 0.22);
+
+  --f-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --f-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --wrap: 1140px;
+  --narrow: 820px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--raw);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--raw);
+  outline-offset: 2px;
+}
+.band--raw a:focus-visible,
+.band--raw button:focus-visible,
+.band--raw input:focus-visible,
+.band--raw select:focus-visible,
+.band--raw textarea:focus-visible,
+.wiki-main a:focus-visible {
+  outline-color: var(--black);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--black);
+  color: var(--raw);
+  padding: 0.7rem 1.1rem;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.wrap { width: min(var(--wrap), calc(100% - 2.5rem)); margin-inline: auto; }
+.wrap--narrow { width: min(var(--narrow), calc(100% - 2.5rem)); margin-inline: auto; }
+
+/* Header — static dark olive bar */
+.olive-bar {
+  background: var(--olive-deep);
+  color: var(--raw);
+  border-bottom: 1px solid var(--line-light);
+}
+.olive-bar__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  flex-wrap: wrap;
+}
+.olive-brand {
+  font-family: var(--f-serif);
+  font-size: 1.45rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--raw);
+}
+.olive-brand span {
+  font-family: var(--f-sans);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(242, 239, 228, 0.76);
+  margin-left: 0.45rem;
+}
+.olive-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.olive-nav a {
+  text-decoration: none;
+  color: rgba(242, 239, 228, 0.86);
+}
+.olive-nav a:hover { color: var(--raw); text-decoration: underline; }
+
+/* Hero — Full-bleed Olive with Giant Sample Verse (NO portrait in hero) */
+.verse-hero {
+  background: var(--olive);
+  color: var(--raw);
+  padding-block: clamp(2.8rem, 6vw, 4.8rem) clamp(3rem, 6vw, 5rem);
+  border-bottom: 4px solid var(--black);
+}
+.hero-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 228, 0.78);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line-light);
+  margin-bottom: 1.6rem;
+}
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: end;
+}
+.giant-verse {
+  margin: 0;
+  padding: 0;
+}
+.giant-verse blockquote {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: clamp(2.55rem, 5.4vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--raw);
+}
+.giant-verse blockquote em {
+  font-style: italic;
+  color: #dcd6be;
+}
+.giant-verse figcaption {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: rgba(242, 239, 228, 0.8);
+}
+.giant-verse figcaption strong {
+  color: var(--raw);
+  font-weight: 600;
+}
+
+.hero-side {
+  border-left: 1px solid var(--line-light);
+  padding-left: clamp(1.2rem, 2.8vw, 2.2rem);
+}
+.hero-side h1 {
+  margin: 0 0 0.85rem;
+  font-family: var(--f-sans);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--raw);
+}
+.hero-side p {
+  margin: 0 0 1.15rem;
+  font-size: 0.96rem;
+  color: rgba(242, 239, 228, 0.88);
+}
+.hero-note {
+  font-size: 0.86rem !important;
+  padding: 0.75rem 0.9rem;
+  background: var(--olive-deep);
+  border-left: 3px solid var(--raw);
+  color: rgba(242, 239, 228, 0.9) !important;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--f-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.btn--raw {
+  background: var(--raw);
+  color: var(--black);
+  border-color: var(--raw);
+}
+.btn--raw:hover { background: #ffffff; border-color: #ffffff; }
+.btn--ghost-light {
+  background: transparent;
+  color: var(--raw);
+  border-color: rgba(242, 239, 228, 0.55);
+}
+.btn--ghost-light:hover { background: var(--olive-mid); border-color: var(--raw); }
+.btn--dark {
+  background: var(--black);
+  color: var(--raw);
+  border-color: var(--black);
+}
+.btn--dark:hover { background: var(--olive); border-color: var(--olive); }
+.btn--outline-dark {
+  background: transparent;
+  color: var(--black);
+  border-color: var(--black);
+}
+.btn--outline-dark:hover { background: var(--black); color: var(--raw); }
+
+/* Bands */
+.band { padding-block: clamp(3rem, 6vw, 4.75rem); }
+.band--raw { background: var(--raw); color: var(--ink); }
+.band--alt { background: var(--raw-alt); color: var(--ink); border-block: 1px solid var(--line-dark); }
+.band--olive { background: var(--olive); color: var(--raw); }
+
+.sec-kicker {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.45rem;
+}
+.band--olive .sec-kicker { color: rgba(242, 239, 228, 0.78); }
+
+.sec-head {
+  max-width: 66ch;
+  margin-bottom: 2.2rem;
+}
+.sec-head h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--f-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--black);
+}
+.band--olive .sec-head h2 { color: var(--raw); }
+.sec-head p { margin: 0; color: var(--ink-soft); }
+.band--olive .sec-head p { color: rgba(242, 239, 228, 0.86); }
+
+/* Verse Anthology Cards (Section 1 right after Hero) */
+.verses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+.verse-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #faf8f1;
+  border: 1.5px solid var(--black);
+  padding: 1.6rem 1.45rem;
+}
+.verse-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--olive);
+  margin-bottom: 0.35rem;
+}
+.verse-card h3 {
+  margin: 0 0 0.9rem;
+  font-family: var(--f-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--black);
+}
+.verse-quote {
+  margin: 0 0 1.1rem;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--olive);
+  font-family: var(--f-serif);
+  font-size: 1.32rem;
+  line-height: 1.32;
+  color: var(--black);
+}
+.verse-note {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* Craft & Portrait Section */
+.craft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.prose p { margin: 0 0 1.1rem; max-width: 62ch; color: var(--ink); }
+.prose a { color: var(--olive); font-weight: 600; }
+.prose a:hover { color: var(--black); }
+
+.visual-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+.photo-card {
+  margin: 0;
+  background: var(--olive-deep);
+  color: var(--raw);
+  padding: 0.65rem;
+}
+.photo-card--portrait {
+  max-width: 360px;
+}
+.photo-card img { width: 100%; height: auto; }
+.photo-card figcaption {
+  padding: 0.65rem 0.35rem 0.25rem;
+  font-size: 0.8rem;
+  color: rgba(242, 239, 228, 0.82);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Process Ruled List */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--black);
+  border-left: 1px solid var(--line-dark);
+}
+.step-item {
+  padding: 1.65rem 1.5rem;
+  border-right: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  background: #faf8f1;
+}
+.step-num {
+  font-family: var(--f-serif);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--olive);
+  margin-bottom: 0.45rem;
+}
+.step-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--black);
+}
+.step-item p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+/* Proposal Form Band (Olive full bleed) */
+.proposal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.proposal-info p { color: rgba(242, 239, 228, 0.88); margin: 0 0 1.1rem; }
+.proposal-info a { color: var(--raw); font-weight: 600; }
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  color: rgba(242, 239, 228, 0.88);
+}
+.check-list li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+.check-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--raw);
+}
+
+.mailto-form {
+  background: var(--raw);
+  color: var(--ink);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 2px solid var(--black);
+  display: grid;
+  gap: 1rem;
+}
+.field { display: grid; gap: 0.35rem; }
+.field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  font-family: var(--f-sans);
+  font-size: 0.95rem;
+  color: var(--black);
+  background: #ffffff;
+  border: 1.5px solid var(--black);
+  padding: 0.7rem 0.8rem;
+}
+.field textarea { min-height: 112px; resize: vertical; }
+.form-note { margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+
+/* Listen Strip & Footer */
+.listen-strip {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.listen-strip p { margin: 0; font-weight: 500; color: var(--ink); }
+.listen-strip .btn-row { margin-top: 0; }
+
+.site-footer {
+  background: var(--black);
+  color: rgba(242, 239, 228, 0.82);
+  padding-block: 1.65rem;
+  font-size: 0.86rem;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  flex-wrap: wrap;
+}
+.footer-inner p { margin: 0; }
+.footer-inner a { color: var(--raw); }
+
+/* Wiki Page */
+.wiki-main {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--raw);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.wiki-main h1 {
+  margin: 0.35rem 0 1rem;
+  font-family: var(--f-serif);
+  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--black);
+}
+.wiki-main h2 {
+  margin: 2.2rem 0 0.75rem;
+  font-family: var(--f-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 400;
+  color: var(--olive-deep);
+}
+.wiki-main p { margin: 0 0 1rem; max-width: 68ch; }
+.wiki-main a { color: var(--olive); font-weight: 600; }
+.wiki-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--black);
+  background: #faf8f1;
+}
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+.wiki-table th, .wiki-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line-dark);
+  vertical-align: top;
+}
+.wiki-table th {
+  background: var(--olive);
+  color: var(--raw);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.wiki-table tr:last-child td { border-bottom: 0; }
+.wiki-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.wiki-disclosure {
+  margin-top: 2.2rem;
+  padding: 1.15rem 1.3rem;
+  background: var(--olive);
+  color: var(--raw);
+  border-left: 4px solid var(--black);
+  font-size: 0.92rem;
+}
+.wiki-disclosure p { margin: 0; color: var(--raw); }
+.wiki-disclosure a { color: var(--raw); text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 920px) {
+  .hero-stage, .verses-grid, .craft-grid, .proposal-grid { grid-template-columns: 1fr; }
+  .hero-side {
+    border-left: 0;
+    border-top: 1px solid var(--line-light);
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+}
+@media (max-width: 640px) {
+  .wrap, .wrap--narrow { width: calc(100% - 2rem); }
+  .steps-grid { grid-template-columns: 1fr; }
+  .olive-nav { gap: 0.9rem; }
+}
